@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="img/FinControl.ico" />
+    <link rel="stylesheet" href="style.css" />
+    <title>FinControl</title>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="menu-lateral">
+        <header>
+          <div class="logo">
+            <img src="img/FinControl.ico" alt="Logo FinControl" />
+            <span>FinControl</span>
+          </div>
+        </header>
+
+        <nav>
+          <ul>
+            <li><a href="#visao-geral">Visão Geral</a></li>
+            <li><a href="#receitas">Receitas</a></li>
+            <li><a href="#despesas">Despesas</a></li>
+            <li><a href="#historico">Histórico</a></li>
+            <li><a href="#planejamento">Planejamento</a></li>
+            <li><a href="#configuracoes">Configurações</a></li>
+            <li><a href="#lixeira">Lixeira</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <main class="conteudo-principal">
+        <section id="visao-geral">
+          <div class="cabecalho-dashboard">
+            <div>
+              <h2>Visão geral</h2>
+              <p><span id="mes-atual"></span> · resumo do mês</p>
+            </div>
+            <button id="novo-lancamento">+ Novo lançamento</button>
+          </div>
+
+          <div class="cartoes-financeiros">
+            <div class="cartao">
+              <h3>Saldo</h3>
+              <p id="saldo-do-mes">R$ 0,00</p>
+            </div>
+
+            <div class="cartao">
+              <h3>Receitas</h3>
+              <p id="total-receitas">R$ 0,00</p>
+            </div>
+
+            <div class="cartao">
+              <h3>Despesas</h3>
+              <p id="total-despesas">R$ 0,00</p>
+            </div>
+          </div>
+
+          <div class="graficos-dashboard">
+            <div class="grafico-receitas-despesas">Receitas x Despesas</div>
+            <div class="grafico-despesas-categoria">Despesas por categoria</div>
+          </div>
+
+          <dialog id="modal-lancamento">
+            <h3>Novo Lançamento</h3>
+            <form action="" id="formulario-lancamento">
+              <div class="radio-lancamento">
+                <input
+                  type="radio"
+                  id="tipo-receita"
+                  name="tipo"
+                  value="receita"
+                  checked
+                />
+                <label for="tipo-receita">Receita</label>
+
+                <input
+                  type="radio"
+                  id="tipo-despesa"
+                  name="tipo"
+                  value="despesa"
+                />
+                <label for="tipo-despesa">Despesa</label>
+              </div>
+
+              <label for="tipo-descricao">Descrição</label>
+              <input
+                type="text"
+                id="tipo-descricao"
+                name="descricao"
+                required
+              />
+
+              <label for="tipo-valor">Valor</label>
+              <input
+                type="number"
+                id="tipo-valor"
+                name="valor"
+                step="0.01"
+                min="0.01"
+                required
+              />
+
+              <label for="tipo-movimentacao">Data de movimentação</label>
+              <input type="date" id="tipo-movimentacao" name="data" required />
+
+              <label for="tipo-categoria">Categoria</label>
+              <select id="tipo-categoria" name="categoria" required>
+                <option value="salario">Salário</option>
+                <option value="freelance">Freelance</option>
+                <option value="investimentos">Investimentos</option>
+                <option value="alimentacao">Alimentação</option>
+                <option value="transporte">Transporte</option>
+                <option value="lazer">Lazer</option>
+                <option value="saude">Saúde</option>
+                <option value="educacao">Educação</option>
+                <option value="moradia">Moradia</option>
+                <option value="outros">Outros</option>
+              </select>
+
+              <div class="botoes-modal">
+                <button type="submit" id="adicionar-lancamento">
+                  Adicionar
+                </button>
+                <button type="button" id="fechar-modal">Cancelar</button>
+              </div>
+            </form>
+          </dialog>
+
+          <div class="ultimos-lancamentos">
+            <h3>Últimos Lançamentos</h3>
+
+            <div class="lancamentos">
+              <p class="nenhum-lancamento">Nenhum lançamento registrado.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="receitas" hidden>
+          <h2>Receitas</h2>
+          <p>Registre e acompanhe suas receitas.</p>
+        </section>
+
+        <section id="despesas" hidden>
+          <h2>Despesas</h2>
+          <p>Registre e acompanhe suas despesas.</p>
+        </section>
+
+        <section id="historico" hidden>
+          <h2>Histórico</h2>
+          <p>Veja o histórico das suas transações.</p>
+        </section>
+
+        <section id="lixeira" hidden>
+          <h2>Lixeira</h2>
+          <p>Os lançamentos excluídos ficam aqui por até 30 dias.</p>
+
+          <div id="lista-lixeira">
+            <p class="lixeira-vazia">A lixeira está vazia.</p>
+          </div>
+        </section>
+
+        <section id="planejamento" hidden>
+          <h2>Planejamento</h2>
+          <p>Planeje suas finanças para o futuro.</p>
+        </section>
+
+        <section id="configuracoes" hidden>
+          <h2>Configurações</h2>
+          <p>Configure suas preferências e ajustes do sistema.</p>
+        </section>
+      </main>
+    </div>
+
+    <script src="finControl.js"></script>
+  </body>
+</html>
