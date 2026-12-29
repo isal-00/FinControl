@@ -61,6 +61,12 @@ function mostrarLixeira() {
 
         sms.textContent = lancamento.descricao;
         conteinerLixeira.appendChild(sms);
+
+        const restauracao = document.createElement("button");
+        restauracao.textContent = "restaurar";
+        restauracao.classList.add("restaurar-btn");
+
+        conteinerLixeira.appendChild(restauracao);
     });
 }
 
@@ -73,7 +79,7 @@ paginas.forEach(function (pagina) {
 
         const destino = pagina.getAttribute("href")
 
-        secoes.forEach(function (secao){
+        secoes.forEach(function (secao) {
             secao.hidden = true;
 
         });
@@ -312,3 +318,4 @@ function mostrarLancamentos() {
 }
 
 mostrarLancamentos();
+
