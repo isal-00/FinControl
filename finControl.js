@@ -56,7 +56,7 @@ function mostrarLixeira() {
         return;
     }
 
-    lixeira.forEach(function (lancamento) {
+    lixeira.forEach(function (lancamento, index) {
         const sms = document.createElement("p");
 
         sms.textContent = lancamento.descricao;
@@ -67,6 +67,19 @@ function mostrarLixeira() {
         restauracao.classList.add("restaurar-btn");
 
         conteinerLixeira.appendChild(restauracao);
+
+        restauracao.addEventListener("click", function () {
+
+            lancamentos.push(lancamento);
+            lixeira.splice(index, 1);
+
+            localStorage.setItem("lancamentos", JSON.stringify(lancamentos));
+            localStorage.setItem("lixeira", JSON.stringify(lixeira));
+
+            mostrarLancamentos();
+            mostrarLixeira();
+
+        });
     });
 }
 
