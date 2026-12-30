@@ -80,6 +80,24 @@ function mostrarLixeira() {
             mostrarLixeira();
 
         });
+
+        const exclusao = document.createElement("button");
+        exclusao.textContent = "excluir permanentemente";
+        exclusao.classList.add("excluir-btn");
+
+        conteinerLixeira.appendChild(exclusao);
+
+        exclusao.addEventListener("click", function () {
+
+            lixeira.splice(index, 1);
+
+            localStorage.setItem("lixeira", JSON.stringify(lixeira));
+
+            mostrarLixeira();
+
+        });
+
+
     });
 }
 
