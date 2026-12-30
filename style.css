@@ -142,6 +142,7 @@ body {
   align-items: center;
   background-color: #ffffff;
   border-radius: 12px;
+  border-bottom: 1px solid #ccc;
 }
 
 .detalhes-lancamento {

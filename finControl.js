@@ -25,8 +25,18 @@ let indiceEditar = null;
 
 const paginas = document.querySelectorAll("nav a")
 const secoes = document.querySelectorAll("section");
+const esvaziar = document.getElementById("esvaziar-lixeira");
 
-// Limpar lançamentos que estão na lixeira há 30 dias ou mais
+let lixo = false;
+let selecionados = []
+
+esvaziar.addEventListener("click", function () {
+    lixo = true;
+    mostrarLixeira();
+
+});
+
+
 function limparLixeiraExpirada() {
     const trintaDias = 30 * 24 * 60 * 60 * 1000;
     const agora = Date.now();
@@ -97,6 +107,28 @@ function mostrarLixeira() {
 
         });
 
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = index;
+
+        conteinerLixeira.appendChild(checkbox);
+
+        checkbox.hidden = !lixo;
+
+        checkbox.addEventListener("change", function () {
+
+            if (checkbox.checked) {
+                selecionados.push(index)
+
+            } else {
+                let clicados = selecionados.indexOf(index);
+                
+                if (clicados !== -1) {
+                selecionados.splice (clicados, 1);
+                };
+            }
+
+        });
 
     });
 }
