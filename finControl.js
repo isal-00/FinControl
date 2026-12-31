@@ -128,12 +128,23 @@ function mostrarLixeira() {
                 };
             }
 
+
+
         });
 
     });
 }
 
 mostrarLixeira()
+
+function selecionarTodos() {
+
+            lixeira.forEach(function(lancamentos, index){
+            selecionados.push(index);
+
+        });
+
+}
 
 paginas.forEach(function (pagina) {
 
